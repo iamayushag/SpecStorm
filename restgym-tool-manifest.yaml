@@ -1,0 +1,35 @@
+# RESTgym tool manifest
+#
+# Static metadata about the tool, written by the tool authors. RESTgym uses it to run the tool properly.
+# Comment out the fields you do not know.
+manifest_version: 1
+
+# Identity and metadata
+id: specstorm
+name: SpecStorm
+version: "1.0.0"                  # quoted, so that YAML does not read it as a number
+description: Black box REST API testing tool that reuses values returned by the server to chain valid requests, covers every operation early, and then alters working requests to uncover server errors.
+license: MIT                      # SPDX identifier
+# repository: https://github.com/example/my-tool
+# homepage: https://example.org/my-tool
+authors:
+  - name: Ayush Aggarwal
+    affiliation: University of Warwick
+    orcid: 0009-0001-8326-4559
+# citation:
+#   doi: 10.1234/example
+
+# What the tool can test
+compatibility:
+  openapi_versions: ["2.0", "3.0", "3.1"]   # "2.0" (Swagger), "3.0", "3.1", "3.2"
+  spec_formats: [json, yaml]      # reads {API}-openapi.json, falls back to {API}.yaml
+  budgets: [time]                 # reads TIME_BUDGET (minutes); runs until RESTgym stops the container
+
+# What RESTgym must provide
+requirements:
+  min_cpus: 2
+  min_memory_gb: 1
+  internet: false                 # only talks to the API under test
+
+# Large language models used by the tool, if any
+# llm: none, SpecStorm does not use any language model
